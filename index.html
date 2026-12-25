@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RunPilot - 免Root安卓自动化脚本工具｜AI生成脚本</title>
+<meta name="description" content="RunPilot 是免 Root 的安卓自动化脚本工具：说一句需求让 AI 生成脚本，支持自动点击、找图找色、OCR 识别、定时任务与 JavaScript 编程。免费下载，无广告。">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://runpilot-app.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233ddc84'/%3E%3Cpath d='M26 20l20 12-20 12z' fill='%230b0f17'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RunPilot">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="RunPilot - 免Root安卓自动化脚本工具｜AI生成脚本">
+<meta property="og:description" content="RunPilot 是免 Root 的安卓自动化脚本工具：说一句需求让 AI 生成脚本，支持自动点击、找图找色、OCR 识别、定时任务与 JavaScript 编程。免费下载，无广告。">
+<meta property="og:url" content="https://runpilot-app.github.io/">
+<meta property="og:image" content="https://runpilot.cn/assets/shot-scripts.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RunPilot - 免Root安卓自动化脚本工具｜AI生成脚本">
+<meta name="twitter:description" content="说一句需求，AI 帮你写安卓自动化脚本。免 Root · 无需电脑 · 即装即用，免费下载，无广告。">
+<meta name="twitter:image" content="https://runpilot.cn/assets/shot-scripts.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RunPilot",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://runpilot.cn/",
+  "downloadUrl": "https://runpilot.cn/",
+  "description": "RunPilot 是免 Root 的安卓自动化脚本工具：说一句需求让 AI 生成脚本，支持自动点击、找图找色、OCR 识别、定时任务与 JavaScript 编程。免费下载，无广告。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0b0f17;
+    --bg-soft:#0e1420;
+    --panel:#121a29;
+    --panel-2:#16203280;
+    --line:#1e2a3f;
+    --text:#e8eef6;
+    --muted:#9fb0c3;
+    --faint:#6b7d92;
+    --accent:#3ddc84;
+    --accent-ink:#06240f;
+    --accent-dim:#1d3a2a;
+    --link:#5ec8f8;
+    --radius:16px;
+    --max:1060px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(61,220,132,.10), transparent 60%),
+      radial-gradient(700px 420px at -10% 0, rgba(94,200,248,.07), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:56px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+  .brand .mark{
+    width:44px;height:44px;border-radius:12px;background:var(--accent);
+    display:grid;place-items:center;flex:none;
+  }
+  .brand .mark svg{width:22px;height:22px}
+  .brand .word{font-size:26px;font-weight:800;letter-spacing:.2px}
+  .brand .word span{color:var(--accent)}
+  h1{font-size:clamp(30px,5.2vw,46px);line-height:1.25;margin:0 0 16px;font-weight:800;letter-spacing:.2px}
+  h1 .hl{color:var(--accent)}
+  h1 .nb{white-space:nowrap}
+  .sub{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 26px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+  .badges li{
+    font-size:13px;color:var(--muted);border:1px solid var(--line);
+    background:var(--bg-soft);border-radius:999px;padding:5px 13px;
+  }
+  .badges li b{color:var(--text);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:12px 26px;border-radius:12px;
+    font-size:16px;font-weight:700;line-height:1.3;
+  }
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#55e695}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--bg-soft)}
+  .btn-ghost:hover{border-color:#31445f}
+  .hero-note{margin:18px 0 0;font-size:13.5px;color:var(--faint)}
+  .phone{
+    justify-self:center;width:min(280px,78vw);
+    border:1px solid var(--line);border-radius:34px;padding:10px;
+    background:#0d1320;box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
+  .phone img{display:block;width:100%;height:auto;border-radius:26px}
+
+  /* ---------- sections ---------- */
+  main section{padding:52px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(23px,3.6vw,30px);margin:0 0 14px;font-weight:800}
+  .lead{color:var(--muted);font-size:16.5px;margin:0 0 8px;max-width:46em}
+  .lead strong{color:var(--text)}
+  .scenes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .scenes li{
+    font-size:14px;color:var(--muted);border:1px solid var(--line);
+    border-radius:10px;padding:8px 14px;background:var(--bg-soft);
+  }
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;
+  }
+  .card .ico{
+    width:40px;height:40px;border-radius:11px;background:var(--accent-dim);
+    display:grid;place-items:center;margin-bottom:14px;
+  }
+  .card .ico svg{width:21px;height:21px;stroke:var(--accent)}
+  .card h3{margin:0 0 8px;font-size:17px;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.75}
+
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .shots figure{margin:0}
+  .shots .frame{
+    border:1px solid var(--line);border-radius:22px;padding:7px;background:#0d1320;
+  }
+  .shots img{display:block;width:100%;height:auto;border-radius:16px}
+  .shots figcaption{text-align:center;color:var(--muted);font-size:13.5px;margin-top:10px}
+
+  ol.steps{counter-reset:step;margin:28px 0 0;padding:0;list-style:none;max-width:46em}
+  ol.steps li{
+    counter-increment:step;position:relative;
+    padding:0 0 22px 52px;color:var(--muted);font-size:16px;
+  }
+  ol.steps li::before{
+    content:counter(step);position:absolute;left:0;top:1px;
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--accent-dim);background:var(--bg-soft);
+    color:var(--accent);font-weight:700;font-size:15px;
+    display:grid;place-items:center;
+  }
+  ol.steps li:not(:last-child)::after{
+    content:"";position:absolute;left:16.5px;top:42px;bottom:2px;
+    width:1px;background:var(--line);
+  }
+  ol.steps strong{color:var(--text)}
+  .example{
+    display:block;margin-top:8px;padding:12px 16px;border-radius:12px;
+    background:var(--bg-soft);border:1px solid var(--line);
+    color:var(--text);font-size:15px;
+  }
+  .after-steps{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+
+  .faq{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .faq details{background:var(--panel)}
+  .faq details + details{border-top:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:18px 22px;
+    font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    min-height:56px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400;flex:none;line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{padding:0 22px 20px;color:var(--muted);font-size:15px;margin:0;max-width:48em}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 52px;color:var(--faint);font-size:14px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 20px;padding:0;list-style:none}
+  .foot-links a{color:var(--muted);display:inline-block;padding:6px 0}
+  .foot-links a:hover{color:var(--text)}
+  footer p{margin:0 0 8px}
+  footer .brandline{color:var(--muted);font-weight:600}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    header.hero{padding:40px 0 52px}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .shots{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .cards{grid-template-columns:1fr}
+    .cta .btn{flex:1 1 100%}
+    main section{padding:42px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="#0b0f17"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="word">Run<span>Pilot</span></span>
+      </div>
+      <h1><span class="nb">说一句需求，</span><span class="nb hl">AI 帮你写</span><span class="nb">安卓自动化脚本</span></h1>
+      <p class="sub">免 Root · 无需电脑 · 即装即用</p>
+      <ul class="badges">
+        <li><b>Android 8.0+</b></li>
+        <li><b>免 Root</b></li>
+        <li><b>无广告</b></li>
+        <li><b>免费下载</b></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://runpilot.cn/">前往官网下载</a>
+        <a class="btn btn-ghost" href="https://github.com/runpilot-app/runpilot-app.github.io/releases">GitHub Releases</a>
+      </div>
+      <p class="hero-note">官网提供最新版本与校验信息，推荐从官网下载。</p>
+    </div>
+    <div class="phone">
+      <img src="https://runpilot.cn/assets/shot-scripts.png" alt="RunPilot 脚本列表界面" width="720" height="1280">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="about">
+    <div class="wrap">
+      <h2 id="about">这是什么</h2>
+      <p class="lead">RunPilot 是一款<strong>免 Root 的安卓自动化脚本工具</strong>，基于系统无障碍服务运行，在系统设置里授权即可使用，不需要电脑，也不需要改系统。</p>
+      <p class="lead">说一句话，剩下的交给 AI：它会调用手机上已安装的 DeepSeek / Kimi / 豆包 / 千问 / 元宝 / ChatGPT 生成脚本，生成后粘回编辑器就能运行。会写代码的话，也可以直接用 JavaScript 编写和调试。</p>
+      <ul class="scenes">
+        <li>每天手动签到、打卡的 App</li>
+        <li>需要反复执行的固定操作流程</li>
+        <li>界面自动化测试</li>
+        <li>任何“点几十下才能做完”的重复劳动</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">主要能力</h2>
+      <p class="lead">从生成脚本到定时运行，一部手机全部搞定。</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3>用 AI 写脚本</h3>
+          <p>说一句需求，自动打开已装的 AI 应用并带入提示词，生成后即可运行，不会写代码也能上手。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>JavaScript 脚本</h3>
+          <p>直接写 JS，不用学新语言。编辑器带语法高亮与补全，内置 API 手册，边写边查。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5m0-6.5a1.5 1.5 0 0 1 3 0V10m0-5a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.6a7 7 0 0 1-5.7-3.1L3.6 14a1.6 1.6 0 0 1 2.6-1.7L9 14.5"/></svg></div>
+          <h3>无障碍自动化</h3>
+          <p>基于系统无障碍服务自动点击、滑动，免 Root 即装即用。第一次使用可参考<a href="https://runpilot.cn/articles/wuzhangai/">安卓无障碍服务怎么开启</a>。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></div>
+          <h3>定时任务</h3>
+          <p>按天、按周、定间隔自动运行脚本，重启不丢，日常流程到点自己完成。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></div>
+          <h3>找图找色 + OCR</h3>
+          <p>认图、认色、认字定位目标，界面改版也能点中。选型对比可看<a href="https://runpilot.cn/articles/dianjiqi-tuijian/">自动点击器哪个好用</a>。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+          <h3>日志与复盘</h3>
+          <p>运行日志逐步记录，配合录屏与截图，出问题能看到具体卡在哪一步；日志、录屏、截图都只存在本机。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="screenshots">
+    <div class="wrap">
+      <h2 id="screenshots">界面</h2>
+      <p class="lead">脚本管理、编辑、生成与运行日志，都在手机上完成。</p>
+      <div class="shots">
+        <figure>
+          <div class="frame"><img src="https://runpilot.cn/assets/shot-scripts.png" alt="RunPilot 脚本列表界面" loading="lazy" width="720" height="1280"></div>
+          <figcaption>脚本列表</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="https://runpilot.cn/assets/shot-editor.png" alt="RunPilot 脚本编辑器界面" loading="lazy" width="720" height="1280"></div>
+          <figcaption>脚本编辑器</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="https://runpilot.cn/assets/shot-codegen.png" alt="RunPilot 快捷生成代码界面" loading="lazy" width="720" height="1280"></div>
+          <figcaption>快捷生成代码</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="https://runpilot.cn/assets/shot-log-detail.png" alt="RunPilot 运行日志界面" loading="lazy" width="720" height="1280"></div>
+          <figcaption>运行日志</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <div class="wrap">
+      <h2 id="quickstart">快速上手</h2>
+      <ol class="steps">
+        <li>在<a href="https://runpilot.cn/">官网</a>下载安装 RunPilot，并在系统设置里授予<strong>无障碍</strong>权限。</li>
+        <li>新建一个脚本，点右上角菜单 → <strong>用 AI 写脚本</strong>。</li>
+        <li>用一句话描述需求，例如：
+          <span class="example">打开目标 App → 点击签到按钮 → 等待页面加载后返回</span>
+        </li>
+        <li>点<strong>「发送给 AI」</strong>，自动打开手机上已安装的 AI 应用，提示词已带好，按发送即可。</li>
+        <li>把生成的代码粘回编辑器，点<strong>运行</strong>。结果不对，改一句描述再试即可。</li>
+      </ol>
+      <p class="after-steps">全程不需要写代码。更多场景与进阶用法，见官网的<a href="https://runpilot.cn/articles/">安卓自动化教程与指南</a>。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>不会写代码也能使用吗？</summary>
+          <p class="a">能，有三条路：一是直接导入现成脚本改改参数；二是用「脚本生成器」标记坐标（图色）自动生成点击、滑动代码；三是用 AI 按你的需求生成脚本。App 内置运行日志，出问题能看到具体卡在哪一步。</p>
+        </details>
+        <details>
+          <summary>需要 Root 吗？</summary>
+          <p class="a">不需要。RunPilot 基于系统无障碍服务运行，在系统设置里授权即可，支持 Android 8.0 及以上。</p>
+        </details>
+        <details>
+          <summary>收费吗？</summary>
+          <p class="a">下载免费，无广告，基础功能可长期使用；进阶功能按需开通，不自动续费。</p>
+        </details>
+        <details>
+          <summary>隐私方面怎么样？</summary>
+          <p class="a">不收集用户数据，不使用 Cookie；脚本、运行日志、截图仅存于本机；无需注册账号即可使用基础功能。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul class="foot-links">
+      <li><a href="https://runpilot.cn/">官网</a></li>
+      <li><a href="https://runpilot.cn/articles/">教程</a></li>
+      <li><a href="https://github.com/runpilot-app/runpilot-app.github.io/releases">更新日志</a></li>
+      <li><a href="https://github.com/runpilot-app/runpilot-app.github.io/issues">问题反馈</a></li>
+    </ul>
+    <p>请在遵守法律法规与平台规则的前提下使用本工具，因违规使用产生的后果由使用者自行承担。</p>
+    <p class="brandline">RunPilot · 让重复操作自动完成</p>
+  </div>
+</footer>
+
+</body>
+</html>
